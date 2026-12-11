@@ -1,0 +1,75 @@
+﻿# TABLA RESUMEN INCISOS a) a n)
+Inciso,Subsistema,Concepto,Valor,Unidad,Resultado
+a),Ciclo de Gas (GE 7FA),Eficiencia isentrópica del compresor (η_c),0.872017,adim.,0.872017 (87.20 %)
+b),Ciclo de Gas (GE 7FA),Eficiencia isentrópica de la turbina (η_t),0.855991,adim.,0.855991 (85.60 %)
+c),Ciclo de Gas (GE 7FA),"Eficiencia térmica ciclo simple (η_th,GTE)",0.36,adim.,0.360000 (36.00 %)
+d),Ciclo de Gas (GE 7FA),"Potencia neta del ciclo de gas (W_net,GTE)",159.0,MW,159.00 MW
+e),Ciclo de Gas (GE 7FA),Eficiencia térmica con regenerador (ε = 0.80),0.458399,adim.,0.458399 (45.84 %)
+f),Ciclo de Vapor (Toshiba),"Fracciones de extracción OFWH (w, y, z)",0.323726,kg/kg_S9,"w=0.192259, y=0.089226, z=0.042242 (suma=0.323726)"
+g),Ciclo de Vapor (Toshiba),Potencia neta del ciclo de vapor (con reg. GTE),65.3168,MW,65.32 MW
+h),Ciclo de Vapor (Toshiba),"Eficiencia térmica del ciclo Rankine (η_th,Rankine)",0.429146,adim.,0.429146 (42.91 %)
+i),CCPP CON regenerador,Relación de flujos α_reg = m_dot_steam / m_dot_gas,0.117947,kg_v/kg_g,0.117947 (m_dot_v = 50.32 kg/s)
+j),CCPP CON regenerador,Potencia neta total CCPP con regenerador,224.3168,MW,224.32 MW
+k),CCPP CON regenerador,Eficiencia térmica global CCPP con regenerador*,0.646709,adim.,0.646709 (64.67 %)*
+l),CCPP SIN regenerador,Relación de flujos α_sin_reg = m_dot_steam / m_dot_gas,0.191417,kg_v/kg_g,0.191417 (m_dot_v = 81.67 kg/s)
+m),CCPP SIN regenerador,Potencia neta total CCPP sin regenerador,265.0031,MW,265.00 MW
+n),CCPP SIN regenerador,Eficiencia térmica global CCPP sin regenerador,0.600007,adim.,0.600007 (60.00 %)
+
+# ADVERTENCIA TECNICA HRSG (CON REGENERADOR),"ADVERTENCIA TÉCNICA (HRSG — CCPP CON regenerador (ε = 0.80)): T_gas_entrada_HRSG (G6 = 442.85 °C) es menor que T_S9 (550.00 °C), cruce térmico de 2.ª ley en el sobrecalentador/recalentador. Se mantiene el balance de 1.ª ley hasta T_G7 = 100.00 °C según enunciado."
+
+# ESTADOS CICLO DE GAS G1-G7 (SIN Y CON REGENERADOR)
+Escenario,Estado,Descripción,P [kPa],T [°C],T [K],h [kJ/kg]
+SIN regenerador,G1,Entrada compresor (ambiente),100.0,17.0,290.15,416.63
+SIN regenerador,G2,Salida compresor,1470.0,391.04,664.19,801.37
+SIN regenerador,G3,Entrada turbina de gas,1470.0,1288.0,1561.15,1836.53
+SIN regenerador,G4,Salida turbina de gas,100.0,644.46,917.61,1079.13
+SIN regenerador,G5,"Bypass regenerador (= G2, entrada combustión)",1470.0,391.04,664.19,801.37
+SIN regenerador,G6,"Bypass regenerador (= G4, entrada HRSG)",100.0,644.46,917.61,1079.13
+SIN regenerador,G7,Salida gases HRSG (chimenea),100.0,100.0,373.15,500.2
+CON regenerador (ε=0.80),G1,Entrada compresor (ambiente),100.0,17.0,290.15,416.63
+CON regenerador (ε=0.80),G2,Salida compresor,1470.0,391.04,664.19,801.37
+CON regenerador (ε=0.80),G3,Entrada turbina de gas,1470.0,1288.0,1561.15,1836.53
+CON regenerador (ε=0.80),G4,Salida turbina de gas,100.0,644.46,917.61,1079.13
+CON regenerador (ε=0.80),G5,Salida lado frío regenerador (entrada combustión),1470.0,594.83,867.98,1023.58
+CON regenerador (ε=0.80),G6,Salida lado caliente regenerador (entrada HRSG),100.0,442.85,716.0,856.93
+CON regenerador (ε=0.80),G7,Salida gases HRSG (chimenea),100.0,100.0,373.15,500.2
+
+# ESTADOS CICLO DE VAPOR S1-S16
+Estado,Descripción,P [kPa],T [°C],h [kJ/kg],s [kJ/(kg·K)],Calidad / Fase,Flujo rel. [kg/kg_S9]
+S1,Salida condensador / Entrada P1,7.5,40.29,168.75,0.5763,Líq. sat. (x = 0.0000),0.676274
+S2,Salida P1 / Entrada agua OFWH 3,50.0,40.29,168.8,0.5763,Líq. subenfriado,0.676274
+S3,Salida OFWH 3 / Entrada P2,50.0,81.32,340.54,1.0912,Líq. sat. (x = 0.0000),0.718516
+S4,Salida P2 / Entrada agua OFWH 2,450.0,81.36,341.03,1.0914,Líq. subenfriado,0.718516
+S5,Salida OFWH 2 / Entrada P3,450.0,147.9,623.14,1.8205,Líq. sat. (x = 0.0000),0.807741
+S6,Salida P3 / Entrada agua OFWH 1,4500.0,148.52,628.32,1.8223,Líq. subenfriado,0.807741
+S7,Salida OFWH 1 / Entrada P4,4500.0,257.44,1122.25,2.8615,Líq. sat. (x = 0.0000),1.0
+S8,Salida P4 / Entrada agua al HRSG,12500.0,260.02,1134.15,2.8649,Líq. subenfriado,1.0
+S9,Salida vapor principal HRSG / Entrada HPT,12500.0,550.0,3476.51,6.6317,Vapor sobrecalentado,1.0
+S10,Salida HPT (extr. w -> OFWH 1; 1-w -> RH1),4500.0,396.59,3197.41,6.6948,Vapor sobrecalentado,1.0
+S11,Salida RH1 / Entrada IPT,4500.0,500.0,3440.36,7.0323,Vapor sobrecalentado,0.807741
+S12,Extracción IPT (y -> OFWH 2),450.0,217.35,2894.93,7.1896,Vapor sobrecalentado,0.807741
+S13,Salida IPT / Entrada RH2,150.0,117.47,2706.05,7.2564,Vapor sobrecalentado,0.718516
+S14,Salida RH2 / Entrada LPT,150.0,450.0,3382.2,8.5068,Vapor sobrecalentado,0.718516
+S15,Extracción LPT (z -> OFWH 3),50.0,307.14,3090.1,8.5635,Vapor sobrecalentado,0.718516
+S16,Salida LPT / Entrada condensador,7.5,117.84,2721.72,8.6712,Vapor sobrecalentado,0.676274
+
+# VERIFICACION DE RESIDUOS (< 1e-6)
+Verificación,Residuo,Tolerancia,Estado
+gte_balance_1ra_ley_simple_rel,0.0,1e-06,OK
+gte_balance_regenerador_rel,0.0,1e-06,OK
+gte_balance_1ra_ley_regen_rel,0.0,1e-06,OK
+gte_error_eta_th_simple,0.0,1e-06,OK
+gte_error_w_net_mw,0.0,1e-06,OK
+gte_inversion_h_T_max_rel,7.190850077429673e-14,1e-06,OK
+vapor_balance_OFWH1_rel,0.0,1e-06,OK
+vapor_balance_OFWH2_rel,1.1564401057836948e-16,1e-06,OK
+vapor_balance_OFWH3_rel,1.189442482787369e-16,1e-06,OK
+vapor_balance_1ra_ley_rankine_rel,3.079324284968716e-16,1e-06,OK
+vapor_balance_HRSG_reg_rel,0.0,1e-06,OK
+ccpp_con_reg_balance_HRSG_rel,0.0,1e-06,OK
+ccpp_con_reg_balance_global_1ra_ley_rel,1.7184109640797807e-16,1e-06,OK
+consistencia_W_steam_reg_MW,0.0,1e-06,OK
+consistencia_alpha_reg,0.0,1e-06,OK
+ccpp_sin_reg_balance_HRSG_rel,1.2065266856187318e-16,1e-06,OK
+ccpp_sin_reg_balance_global_1ra_ley_rel,1.3495391269899765e-16,1e-06,OK
+

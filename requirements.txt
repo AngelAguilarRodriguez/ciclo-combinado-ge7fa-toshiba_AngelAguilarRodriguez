@@ -1,0 +1,6 @@
+CoolProp
+pandas
+openpyxl
+tabulate
+matplotlib
+pytest
